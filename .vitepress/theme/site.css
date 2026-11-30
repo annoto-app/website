@@ -1,0 +1,58 @@
+/* Paper in light, Ink in dark, shared by the landing and the docs.
+   The tokens in ./tokens come from Annoto's design system; dark mode is VitePress's `.dark` class. */
+
+:root {
+  --surface-app: oklch(0.982 0.005 85);
+  --surface-raised: oklch(0.997 0.002 85);
+  --surface-sunken: oklch(0.955 0.007 85);
+}
+.dark {
+  --surface-app: oklch(0.17 0.009 265);
+  --surface-raised: oklch(0.205 0.011 265);
+  --surface-sunken: oklch(0.145 0.008 265);
+}
+
+/* VitePress reads its own variables: point them at the tokens, in both themes. */
+:root, .dark {
+  --vp-c-bg: var(--surface-app);
+  --vp-c-bg-alt: var(--surface-sunken);
+  --vp-c-bg-soft: var(--surface-sunken);
+  --vp-c-bg-elv: var(--surface-raised);
+  --vp-c-text-1: var(--text-primary);
+  --vp-c-text-2: var(--text-secondary);
+  --vp-c-text-3: var(--text-tertiary);
+  --vp-c-divider: var(--border-subtle);
+  --vp-c-border: var(--border-default);
+  --vp-c-gutter: var(--border-subtle);
+  --vp-c-brand-1: var(--accent);
+  --vp-c-brand-2: var(--accent-hover);
+  --vp-c-brand-3: var(--accent);
+  --vp-c-brand-soft: var(--accent-soft);
+  --vp-button-brand-bg: var(--accent);
+  --vp-button-brand-hover-bg: var(--accent-hover);
+  --vp-button-brand-text: var(--accent-on);
+  --vp-button-brand-hover-text: var(--accent-on);
+  --vp-font-family-base: var(--font-sans);
+  --vp-font-family-mono: var(--font-mono);
+  --vp-code-font-size: .875em;
+  --vp-sidebar-bg-color: var(--surface-app);
+  --vp-local-search-bg: var(--surface-app);
+  --vp-local-search-result-bg: var(--surface-raised);
+}
+
+/* Headings in Apfel Grotezk, body at the app's 17px reading size */
+.vp-doc { font-size: var(--text-base); }
+.vp-doc h1, .vp-doc h2, .vp-doc h3, .VPHero .name, .VPNavBarTitle .title {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-tight);
+}
+.vp-doc h1 { font-weight: var(--weight-bold); }
+.vp-doc h2 { border-top: 0; }
+.VPNavBarTitle .title { font-weight: var(--weight-bold); }
+
+/* "Download" in the nav reads as the primary action */
+.VPNavBarMenuLink[href="/#download"] {
+  display: inline-flex; align-items: center; align-self: center; margin-left: .5rem; padding: 0 .9rem; height: 2.1rem; line-height: 1;
+  border-radius: var(--radius-lg); background: var(--accent); color: var(--accent-on);
+}
+.VPNavBarMenuLink[href="/#download"]:hover { background: var(--accent-hover); color: var(--accent-on); }
