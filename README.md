@@ -44,15 +44,12 @@ built from the sections and links of `docs/README.md`.
 in the app repo), on demand, and on a `docs-updated` event, then publishes to GitHub Pages. When
 the app repo has no `docs/README.md`, the run ends with a warning and publishes nothing.
 
-Already set up: Pages builds from GitHub Actions and the custom domain is `annoto.app`.
+Set up: Pages builds from GitHub Actions, the custom domain is `annoto.app` with HTTPS enforced,
+and the DNS at Porkbun points the apex (4 `A` and 4 `AAAA` records) and `www` (`CNAME` to
+`annoto-app.github.io`) at GitHub Pages.
 
-Left to do at the DNS provider, for the apex `annoto.app`:
-
-- `A` records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-- `AAAA` records: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-- `www` as a `CNAME` to `annoto-app.github.io`
-
-Then, in Settings › Pages, turn on **Enforce HTTPS** once GitHub has issued the certificate.
+If the certificate ever stops renewing, or GitHub shows no certificate after a DNS change,
+remove the custom domain in Settings › Pages and add it again: that starts a new one.
 
 ## Known advisories
 
