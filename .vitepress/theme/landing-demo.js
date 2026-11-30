@@ -1,6 +1,8 @@
 // The landing's two demos (the Home and the launcher) and the per-system shortcuts.
 // No motion: every change is instant. Works inside `root` only.
 
+import { installerLinks } from "./release-links.js";
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 function icon(name) {
@@ -190,8 +192,27 @@ function platformText(page) {
   if (OS) page.querySelector(`[data-os="${OS}"]`)?.classList.add("is-yours");
 }
 
+// The Download buttons start on the release page; once GitHub answers, each one points at the newest
+// installer for its system and the version shows next to the section title. No answer, no change.
+const LATEST_RELEASE = "https://api.github.com/repos/annoto-app/annoto/releases/latest";
+
+function downloadLinks(page) {
+  fetch(LATEST_RELEASE, { headers: { Accept: "application/vnd.github+json" } })
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`GitHub answered ${res.status}`))))
+    .then((release) => {
+      const links = installerLinks(release);
+      page.querySelectorAll("[data-os]").forEach((card) => {
+        const button = card.querySelector("a.btn");
+        if (button && links[card.dataset.os]) button.href = links[card.dataset.os];
+      });
+      const version = page.querySelector("[data-release-version]");
+      if (version && links.version) version.textContent = `${links.version} · alpha`;
+    })
+    .catch((err) => console.warn("Landing: download buttons stay on the release page", err));
+}
+
 export function mountLanding(page) {
-  for (const setup of [homeDemo, launcherDemo, platformText]) {
+  for (const setup of [homeDemo, launcherDemo, platformText, downloadLinks]) {
     try { setup(page); } catch (err) { console.error(`Landing: ${setup.name} failed`, err); }
   }
 }
