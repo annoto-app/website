@@ -13,7 +13,7 @@ npm install
 npm run dev        # http://localhost:5173, docs from ../annoto
 npm run build      # static site in .vitepress/dist
 npm run preview
-npm test           # the docs link rewriting
+npm test           # the docs link rewriting and the download links
 ```
 
 Where the docs come from:

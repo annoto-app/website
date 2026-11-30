@@ -249,7 +249,7 @@ onMounted(() => root.value && mountLanding(root.value));
 
       <!-- Download -->
       <section class="story wrap" id="download">
-        <div class="sec-head"><span class="chip c-blue"><svg class="icon"><use href="#i-download"/></svg>Download</span><span class="count">alpha</span></div>
+        <div class="sec-head"><span class="chip c-blue"><svg class="icon"><use href="#i-download"/></svg>Download</span><span class="count" data-release-version>alpha</span></div>
         <h2>Get Annoto.</h2>
         <p class="sec-lead">Annoto is in alpha. Things move and sometimes break, so keep a backup of what matters. The app updates itself.</p>
         <div class="gallery">
@@ -257,6 +257,7 @@ onMounted(() => root.value && mountLanding(root.value));
           <div class="card os" data-os="windows"><span class="os-yours">Your system</span><b>Windows</b><p><code>.msi</code> or <code>.exe</code> for Windows 10 and 11.</p><a class="btn btn-ghost" href="https://github.com/annoto-app/annoto/releases/latest"><svg class="icon"><use href="#i-download"/></svg>Download</a></div>
           <div class="card os" data-os="linux"><span class="os-yours">Your system</span><b>Linux</b><p><code>.AppImage</code>, <code>.deb</code> or <code>.rpm</code>. Only the AppImage updates itself.</p><a class="btn btn-ghost" href="https://github.com/annoto-app/annoto/releases/latest"><svg class="icon"><use href="#i-download"/></svg>Download</a></div>
         </div>
+        <p class="muted downloads-all"><a href="https://github.com/annoto-app/annoto/releases/latest">All downloads and release notes</a></p>
       </section>
     </main>
     <footer>

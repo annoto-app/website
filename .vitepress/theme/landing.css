@@ -232,6 +232,8 @@
   .os.is-yours { border-color: color-mix(in oklch, var(--accent) 60%, transparent); }
   .os.is-yours .os-yours { display: block; }
   .os.is-yours .btn { background: var(--accent); color: var(--accent-on); border-color: transparent; }
+  .downloads-all { margin-top: 1rem; font-size: var(--text-sm); }
+  .downloads-all a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
   /* Footer as backlinks */
   footer { margin-top: clamp(5rem, 11vw, 8rem); border-top: 1px solid var(--border-subtle); padding-block: 2.5rem calc(3rem + env(safe-area-inset-bottom, 0px)); }
