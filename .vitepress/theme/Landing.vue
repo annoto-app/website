@@ -120,7 +120,7 @@ onMounted(() => root.value && mountLanding(root.value));
       <section class="story wrap" id="day">
         <div class="sec-head"><span class="chip c-red"><svg class="icon"><use href="#i-calendar"/></svg>Daily</span><span class="count">one note per day</span></div>
         <h2>Nothing left behind.</h2>
-        <p class="sec-lead">Each day has its note: the meetings from your calendar, your tasks and your habits. A to-do you didn't close moves to the next day, so a promise from last week can't slip away.</p>
+        <p class="sec-lead">Each day has its note: the meetings from your calendar, your tasks and your habits. A to-do you didn't close stays in front of you, day after day, until it's done. A promise from last week can't slip away.</p>
         <div class="days">
           <div class="day is-past">
             <div class="day-head"><span class="chip c-red"><svg class="icon"><use href="#i-calendar"/></svg>Daily</span><b>Monday, Nov 30</b><span class="day-tag">Yesterday</span></div>
@@ -128,14 +128,14 @@ onMounted(() => root.value && mountLanding(root.value));
             <ul class="todos">
               <li class="todo is-done"><span class="box" aria-hidden="true"></span><span class="txt">Send <span class="chip c-violet"><svg class="icon"><use href="#i-user"/></svg>Sam Lee</span> the brief</span></li>
               <li class="todo is-done"><span class="box" aria-hidden="true"></span><span class="txt">Book the room for the kickoff</span></li>
-              <li class="todo is-moved"><svg class="icon"><use href="#i-arrow-r"/></svg><span class="txt">Draft the launch email</span><span class="tag">moved to today</span></li>
+              <li class="todo"><span class="box" aria-hidden="true"></span><span class="txt">Draft the launch email</span><span class="tag">still open</span></li>
             </ul>
           </div>
           <div class="day">
             <div class="day-head"><span class="chip c-red"><svg class="icon"><use href="#i-calendar"/></svg>Daily</span><b>Tuesday, Dec 1</b><span class="day-tag">Today</span></div>
             <div class="meeting-row"><span class="time">14:30</span><span>Design review</span><span class="join">Join</span></div>
             <ul class="todos">
-              <li class="todo is-carried"><span class="box" aria-hidden="true"></span><span class="txt">Draft the launch email</span><span class="tag tag-accent">from yesterday</span></li>
+              <li class="todo is-carried"><span class="box" aria-hidden="true"></span><span class="txt">Draft the launch email</span><span class="tag tag-accent">overdue · Nov 30</span></li>
               <li class="todo"><span class="box" aria-hidden="true"></span><span class="txt">Water the plants</span></li>
             </ul>
           </div>
@@ -241,7 +241,7 @@ onMounted(() => root.value && mountLanding(root.value));
           <div class="card"><span class="chip c-violet"><svg class="icon"><use href="#i-link"/></svg>Links</span><h3>Both directions</h3>
             <p>Type <kbd>[[</kbd> to link two objects. Each one shows what links back to it.</p><div class="meta"><span>backlinks</span><b>automatic</b></div></div>
           <div class="card"><span class="chip c-teal"><svg class="icon"><use href="#i-grid"/></svg>Collections</span><h3>Saved filters</h3>
-            <p>Any set of objects, shown as a table, a board or a gallery.</p><div class="meta"><span>shown as</span><b>3 views</b></div></div>
+            <p>Any set of objects, as a list, a table, a board, an agenda, a timeline or a gallery.</p><div class="meta"><span>shown as</span><b>6 views</b></div></div>
           <div class="card"><span class="chip c-slate"><svg class="icon"><use href="#i-lock"/></svg>Sync</span><h3>Your own server</h3>
             <p>End-to-end encrypted. Use Annoto in a browser and on your phone too.</p><div class="meta"><span>server sees</span><b>ciphertext</b></div></div>
         </div>
