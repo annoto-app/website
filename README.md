@@ -13,7 +13,7 @@ npm install
 npm run dev        # http://localhost:5173, docs from ../annoto
 npm run build      # static site in .vitepress/dist
 npm run preview
-node --test scripts/
+npm test           # the docs link rewriting
 ```
 
 Where the docs come from:
@@ -44,9 +44,7 @@ built from the sections and links of `docs/README.md`.
 in the app repo), on demand, and on a `docs-updated` event, then publishes to GitHub Pages. When
 the app repo has no `docs/README.md`, the run ends with a warning and publishes nothing.
 
-Already set up: Pages builds from GitHub Actions, the custom domain is `annoto.app`, and
-`APP_DOCS_DEPLOY_KEY` holds the private half of a read-only deploy key on `annoto-app/annoto`
-(the workflow needs it only while that repo is private; delete both once it is public).
+Already set up: Pages builds from GitHub Actions and the custom domain is `annoto.app`.
 
 Left to do at the DNS provider, for the apex `annoto.app`:
 
@@ -55,6 +53,12 @@ Left to do at the DNS provider, for the apex `annoto.app`:
 - `www` as a `CNAME` to `annoto-app.github.io`
 
 Then, in Settings › Pages, turn on **Enforce HTTPS** once GitHub has issued the certificate.
+
+## Known advisories
+
+`npm audit` lists advisories for Vite and esbuild. They affect the development server only
+(`npm run dev`, bound to localhost), not the published static site. VitePress 1.x is tied to
+Vite 5; they go away with VitePress 2.
 
 ## License
 
